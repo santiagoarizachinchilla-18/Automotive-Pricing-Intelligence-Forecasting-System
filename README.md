@@ -92,6 +92,7 @@ El sistema traduce métricas de ML en decisiones financieras:
 ├── Evidencias_notebooks_eda        # Ejemplos de gráficas y reportes
 └── README.md
 
+```
 ---
 
 #  Instalación
@@ -177,8 +178,8 @@ python scr/etl/test_calidad.py
 
 1.  **Limpieza:** Se eliminan caracteres especiales de las referencias (solo se permiten A-Z, 0-9).
 2.  **Imputación Completa:**
-    * Se genera un esqueleto temporal continuo desde Ene-2022 hasta Dic-2025.
-    * **Forward Fill:** Precios faltantes se rellenan con el último precio conocido hacia adelante.
+    * Se genera un esqueleto temporal continuo desde Ene-2022 hasta la fecha actual de ejecución.
+    * **Forward Fill:** Precios faltantes se rellenan con el último precio conocido hacia adelante según criterio.
     * **Backward Fill:** Referencias que inician tarde en el año se rellenan hacia atrás para evitar valores nulos al inicio de la serie (Arranque en frío).
 3.  **Segmentación:**
     * **Robustas (Aptas ARIMAX):** Referencias con >= 12 meses de historia real en los archivos crudos. Se guardan en la tabla `dataset_sin_externas_portafolio`.
@@ -254,12 +255,12 @@ python src/features/01_generar_variables_exogenas.py
 ```
 
  **Variables generadas:**
-    * `TRM_DIFF_LAG0`: Tasa de cambio (Impacto inmediato).
-    * `FBX_DIFF_LAG1`: Costos logísticos (1 mes de anticipación).
-    * `PPI_USA_DIFF_LAG3`: Costos de producción en origen (3 meses).
-    * `IPC_DIFF_LAG3`: Inflación local (3 meses).
-    * `VENTAS_DIFF_LAG5`: Demanda histórica (5 meses).
-    * `EVENTO_NEGOCIACION`: Variable dummy de intervención comercial. 
+- `TRM_DIFF_LAG0`: Tasa de cambio (Impacto inmediato).
+- `FBX_DIFF_LAG1`: Costos logísticos (1 mes de anticipación).
+- `PPI_USA_DIFF_LAG3`: Costos de producción en origen (3 meses).
+- `IPC_DIFF_LAG3`: Inflación local (3 meses).
+- `VENTAS_DIFF_LAG5`: Demanda histórica (5 meses).
+- `EVENTO_NEGOCIACION`: Variable dummy de intervención comercial. 
 
 Las transformaciones incluyen diferenciación y selección óptima automática de
 rezagos mediante correlación cruzada.
@@ -342,4 +343,4 @@ Proyecto desarrollado como sistema integral de predicción para entorno empresar
 
 **Focus:** ML Engineering | Data Science | Data Engineering
 
-Nota Técnica: El código fuente completo y control de versiones está disponible en el repositorio privado: https://github.com/santiagoarizachinchilla-18/Entrega_proyecto
+Nota Técnica: El código fuente completo y control de versiones está disponible en un repositorio privado.
