@@ -1,0 +1,30 @@
+# Ignorar archivos de sistema y Python
+__pycache__/
+*.pyc
+venv/
+.DS_Store
+
+# --- ESTRUCTURA ---
+# Ignorar toda la carpeta de datos (raw y processed)
+data/
+
+# EXCEPCIÓN: Sí subir las variables externas (Son livianas y necesarias)
+!data/external/
+
+# --- REGLAS DE SEGURIDAD ADICIONALES ---
+# (Por si algún archivo de datos queda suelto fuera de data/)
+*.zip
+*.csv
+*.xlsx
+
+# Ignorar Configuración de credenciles (MUY IMPORTANTE)
+.env
+
+# Ignorar archivos de logs o temporales
+*.log
+
+# Ignorar archivos de notebooks temporales o checkpoints
+.ipynb_checkpoints/
+
+# Ignorar carpetas notebook 00_exploratorios_base (Contiene demasiada información sensible)
+00_exploratorios_base/

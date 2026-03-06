@@ -1,0 +1,4 @@
+# --- Jupyter y Utilidades (Opcional, pero útil si corres notebooks) ---
+jupyterlab
+notebook
+ipykernel
